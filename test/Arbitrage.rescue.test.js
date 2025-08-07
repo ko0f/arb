@@ -14,7 +14,7 @@ describe("Arbitrage", () => {
             [ownerAccount, userAccount, unauthAccount] = await ethers.getSigners();
     
             const Arbitrage = await ethers.getContractFactory("Arbitrage");
-            arb = new hre.GasTracker(await Arbitrage.deploy(), {logAfterTx: true});
+            arb = await Arbitrage.deploy();
             await arb.deployed();
 
             WETH = await new ethers.ContractFactory(compiledWETH.abi, compiledWETH.bytecode, ownerAccount).deploy();

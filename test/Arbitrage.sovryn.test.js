@@ -29,7 +29,7 @@ describe("Arbitrage", () => {
             [ownerAccount, userAccount, unauthAccount] = await ethers.getSigners();
 
             const Arbitrage = await ethers.getContractFactory("Arbitrage");
-            arb = new hre.GasTracker(await Arbitrage.deploy(), {logAfterTx: true});
+            arb = await Arbitrage.deploy();
             await arb.deployed();
 
             TST = await new ethers.ContractFactory(compiledTestToken.abi, compiledTestToken.bytecode, ownerAccount).deploy('Test token', 'TST', 18, ethers.utils.parseUnits("100000", "ether"));

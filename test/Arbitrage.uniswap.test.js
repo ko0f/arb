@@ -27,7 +27,7 @@ describe("Arbitrage", () => {
             [ownerAccount, userAccount, unauthAccount] = await ethers.getSigners();
 
             const Arbitrage = await ethers.getContractFactory("Arbitrage");
-            arb = new hre.GasTracker(await Arbitrage.deploy(), {logAfterTx: true});
+            arb = await Arbitrage.deploy();
             await arb.deployed();
 
             uniswapFactory = await new ethers.ContractFactory(compiledUniswapFactory.interface, compiledUniswapFactory.bytecode, ownerAccount).deploy(ownerAccount.address);
